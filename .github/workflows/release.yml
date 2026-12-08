@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   push:
@@ -17,8 +17,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -41,15 +41,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
 
-      # A tag criada pelo `changeset publish` não chega ao repositório: as
-      # v0.1.1 a v0.1.4 tiveram de ser criadas à mão. Este passo a envia.
+      # A tag criada pelo `changeset publish` nÃ£o chega ao repositÃ³rio: as
+      # v0.1.1 a v0.1.4 tiveram de ser criadas Ã  mÃ£o. Este passo a envia.
       #
-      # Não usa `steps.changesets.outputs.published`: na publicação da 0.1.4 a
-      # action publicou com sucesso e ainda assim esse output não veio como
+      # NÃ£o usa `steps.changesets.outputs.published`: na publicaÃ§Ã£o da 0.1.4 a
+      # action publicou com sucesso e ainda assim esse output nÃ£o veio como
       # 'true', o que fez o passo ser pulado. Em vez disso, compara o estado
-      # real — a versão do package.json contra as tags do remoto e o npm — o
-      # que também torna o passo idempotente e seguro de reexecutar.
-      - name: Envia a tag da versão publicada
+      # real â€” a versÃ£o do package.json contra as tags do remoto e o npm â€” o
+      # que tambÃ©m torna o passo idempotente e seguro de reexecutar.
+      - name: Envia a tag da versÃ£o publicada
         run: |
           set -euo pipefail
           name=$(node -p "require('./package.json').name")
@@ -57,12 +57,12 @@ jobs:
           tag="v$version"
 
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
-            echo "Tag $tag já existe no remoto; nada a fazer."
+            echo "Tag $tag jÃ¡ existe no remoto; nada a fazer."
             exit 0
           fi
 
           if ! npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "$name@$version ainda não está no npm; a tag sai na execução que publicar."
+            echo "$name@$version ainda nÃ£o estÃ¡ no npm; a tag sai na execuÃ§Ã£o que publicar."
             exit 0
           fi
 
