@@ -47,3 +47,6 @@ docs/post-linkedin.md
 
 # Cache local do npm (não versionar)
 .npm-cache/
+
+# Documentos extras: nunca versionar
+docs/
